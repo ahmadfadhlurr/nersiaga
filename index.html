@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>NERSIAGA</title>
+<meta name="description" content="Web simulasi shift perawat berbahasa Indonesia, untuk mahasiswa keperawatan. Dosen membagi 16 pasien, lalu mahasiswa memilih kelas, kelompok, dan peran untuk merawat pasien di ruang dewasa, paliatif, kritis, atau gawat darurat selama shift pagi, sore, dan malam dengan EMR kosong yang diisi sendiri. Ruang dosen menampilkan ringkasan, grafik, dan pembahasan hasil tiap kelompok.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gaya.css?v=4888f5c3">
+</head>
+<body data-tema="kertas">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="blobA" clipPathUnits="objectBoundingBox"><path d="M.17 .04C.27 -.02 .36 .1 .5 .09C.64 .08 .7 -.01 .81 .01C.94 .03 1 .2 .995 .43C.99 .62 .965 .72 .95 .84C.93 .98 .83 1.01 .73 .975C.6 .93 .52 .9 .4 .945C.28 .99 .15 1.02 .07 .9C0 .79 0 .63 .005 .48C.01 .28 .05 .11 .17 .04Z"/></clipPath>
+<clipPath id="blobB" clipPathUnits="objectBoundingBox"><path d="M.2 .06C.34 -.03 .45 .1 .6 .07C.76 .03 .95 .02 .99 .26C1.02 .46 .95 .55 .97 .72C.98 .93 .82 1.02 .66 .97C.52 .93 .42 .96 .28 .98C.1 1 0 .88 .01 .68C.02 .55 .04 .5 .03 .36C.02 .2 .08 .12 .2 .06Z"/></clipPath>
+</defs></svg>
+<div class="kulit">
+<aside class="menu" id="menu"></aside>
+<div class="isi">
+<div class="sim"><a class="logo" href="#beranda" aria-label="NERSIAGA, beranda"></a><button id="balik" data-a="balik" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Kembali</button><p id="ket"></p><b id="siapa"></b><button id="keluar" class="mini" data-a="keluar" hidden>Keluar</button></div>
+<main id="utama" tabindex="-1"></main>
+<footer><div class="wrap"><p><b>NERSIAGA</b>, Simulasi Interaktif Asuhan dan Giliran Antar-ruang. STIKes RS Husada Jakarta.</p>
+<p>Dasar rancangan: <a href="https://survivingsepsis.org/survivingsepsiscampaign/guidelines-and-resources/surviving-sepsis-campaign-adult-guidelines">Surviving Sepsis Campaign 2026</a>, <a href="https://researchonline.jcu.edu.au/94593/1/94593.pdf">Harerimana &amp; Mchunu 2026</a>, <a href="https://www.mdpi.com/2227-7102/16/1/132">Education Sciences 2026</a>, <a href="https://www.mtsac.edu/tech-health/hcrc/documents/Debriefing2025.pdf">INACSL 2025</a>.</p>
+<p><a href="privasi.html">Kebijakan privasi</a>. Semua pasien rekaan. Ilustrasi dibuat dengan bantuan AI (Google Gemini).</p></div></footer>
+</div></div>
+<dialog id="dlgA" aria-labelledby="dlgJ"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="atur.js?v=2f1aeb97"></script>
+<script src="katalog.js?v=816d3e7b"></script>
+<script src="formulir.js?v=16a4c0e2"></script>
+<script src="gambar.js?v=e99b3996"></script>
+<script src="inti.js?v=2f58890a"></script>
+<script src="hubung.js?v=6d1a4727"></script>
+<script src="rubrik.js?v=f0f670b9"></script>
+<script src="isi.js?v=53c64181"></script>
+<script src="app.js?v=6f2023f5"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+</body>
+</html>
