@@ -100,7 +100,7 @@ function keluarBila(e) {
   if (e.kode === "sesi") { S.sesi = ""; S.akun = null; DOSEN = false; lokal(); setStatus(""); pergi("masuk"); toast("Sesi berakhir. Masuk kembali, isian Anda tetap tersimpan."); return true; }
   if (e.kode === "peran") { S.akun = null; S.sink = null; S.kerja = {}; S.aktif = ""; S.kel = null; U().m = null; lokal(); setStatus(""); pergi("masuk"); toast(e.message); return true; } return false;
 }
-async function keluar() { const n = mhs() ? Object.keys(kotor()).length : 0; if (n) { try { await tuntas(); } catch (e) { toast("Masih ada isian yang belum terkirim. Periksa internet sebelum keluar."); return; } } const s = S.sesi; if (s) api("keluar", {}, 0).catch(() => {}); clearTimeout(jedaS); S = kosong(); DOSEN = false; Object.assign(DS, { tim: {}, atur: null, catatan: {}, rubrik: {}, siap: false }); setStatus(""); try { google.accounts.id.disableAutoSelect(); } catch (e) { /* belum dimuat */ } lokal(); pergi("masuk"); }
+async function keluar() { const n = mhs() ? Object.keys(kotor()).length : 0; if (n) { try { await tuntas(); } catch (e) { toast("Masih ada isian yang belum terkirim. Periksa internet sebelum keluar."); return; } } const s = S.sesi; if (s) api("keluar", {}, 0).catch(() => {}); clearTimeout(jedaS); try { localStorage.removeItem(laci()); } catch (e) { /* penyimpanan ditolak */ } S = kosong(); DOSEN = false; Object.assign(DS, { tim: {}, atur: null, catatan: {}, rubrik: {}, siap: false }); setStatus(""); try { google.accounts.id.disableAutoSelect(); } catch (e) { /* belum dimuat */ } lokal(); pergi("masuk"); }
 let gsiSiap = false;
 async function tombolGoogle() {
   const e = $("#gsi"); if (!e || e.dataset.ada) return; for (let i = 0; i < 80 && !window.google?.accounts?.id; i++) await tidur(125); if (!e.isConnected) return;
@@ -116,4 +116,4 @@ function gambarHalus() {
   gambar(); isi.forEach(([i, v]) => { const e = document.getElementById(i); if (e && !e.disabled) e.value = v; });
   if (f) { const e = document.getElementById(f[0]); if (e && !e.disabled) { e.focus({ preventScroll: true }); try { if (f[1] !== null) e.setSelectionRange(f[1], f[2]); } catch (x) { /* jenis isian tanpa kursor */ } e.scrollTop = f[3]; } } scrollTo(0, y);
 }
-document.addEventListener("visibilitychange", () => { if (S.sesi && S.akun) jadwal(document.hidden ? 200 : 300); }); addEventListener("online", () => { gagalS = 0; if (S.akun) jadwal(300); });
+document.addEventListener("visibilitychange", () => { if (S.sesi && S.akun) jadwal(document.hidden ? 200 : 300); else if (!document.hidden) segarKelas(); }); addEventListener("online", () => { gagalS = 0; if (S.akun) jadwal(300); });
