@@ -68,7 +68,7 @@ const DS = { tim: {}, atur: null, isi: -1, catatan: {}, rubrik: {}, siap: false 
 let sibukD = 0;
 async function tarikDosen() {
   if (!DOSEN || sibukD) return; sibukD = 1; clearTimeout(jedaS); let tunggu = 20000;
-  try { const r = await api("dsKelas", { kelas: "", urut: Object.fromEntries(Object.entries(DS.tim).map(([i, t]) => [i, t.urut])) }, 1); if (!DOSEN) return; if (r.isi !== DS.isi) { const k = await api("dsKasus"); Object.values(k.kasus).forEach(pasangKasus); DS.isi = k.isi; } terimaDosen(r); gagalS = 0; setStatus("Diperbarui " + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })); }
+  try { const awal = DS.isi === -1 ? api("dsKasus", {}, 1) : null; awal?.catch(() => {}); const r = await api("dsKelas", { kelas: "", urut: Object.fromEntries(Object.entries(DS.tim).map(([i, t]) => [i, t.urut])) }, 1); if (!DOSEN) return; if (r.isi !== DS.isi) { let k = awal && await awal; if (!k || k.isi !== r.isi) k = await api("dsKasus"); Object.values(k.kasus).forEach(pasangKasus); DS.isi = k.isi; } terimaDosen(r); gagalS = 0; setStatus("Diperbarui " + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })); }
   catch (e) { if (keluarBila(e)) return; gagalS++; setStatus(e.message); tunggu = 30000; if (!DS.siap) gambarHalus(); }
   finally { sibukD = 0; if (DOSEN && !document.hidden) jadwal(tunggu); }
 }
@@ -80,7 +80,7 @@ function terimaDosen(r) {
 }
 let catatT = 0; const simpanCatatan = id => { clearTimeout(catatT); setStatus("Menyimpan…"); catatT = setTimeout(async () => { try { await api("dsCatat", { id, isi: DS.catatan[id] }); setStatus("Tersimpan"); } catch (e) { if (!keluarBila(e)) { setStatus("Catatan belum terkirim"); toast(e.message); } } catatT = 0; }, 1200); };
 /* satu perintah dosen: kirim, lalu muat ulang keadaan */
-async function perintah(aksi, data, pesan) { setStatus("Menyimpan…"); try { const r = await api(aksi, data); if (r && r.bagi) DS.atur = r; while (sibukD) await tidur(100); await tarikDosen(); if (pesan) toast(pesan); return r; } catch (e) { if (!keluarBila(e)) { toast(e.message); setStatus(e.message); } } gambar(); }
+async function perintah(aksi, data, pesan) { setStatus("Menyimpan…"); try { const r = await api(aksi, data); if (r && r.bagi) { DS.atur = r; gambar(); if (pesan) toast(pesan); pesan = ""; } while (sibukD) await tidur(100); await tarikDosen(); if (pesan) toast(pesan); return r; } catch (e) { if (!keluarBila(e)) { toast(e.message); setStatus(e.message); } } gambar(); }
 
 /* ---------- login ---------- */
 function masukkanSesi(r) {
