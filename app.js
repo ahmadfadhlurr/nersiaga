@@ -394,6 +394,8 @@ async function mulai() {
   let x; try { x = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { x = null; } if (x && x.ui) S = { ...kosong(), ...x, ui: { ...kosong().ui, ...x.ui, tunggu: "", serah: 0 } };
   DOSEN = S.akun?.p === "d"; const z = S.sink; if (z?.isi) { pasangKasus(z.isi); pasangJawab(z.st.kasus, z.jawab); } if (!z || !S.kerja[S.aktif]) { S.kerja = {}; S.aktif = ""; S.sink = null; }
   JN = history.state?.n || 0; gambar(); if (!S.sesi) return;
+  /* akun sudah dikenal: langsung ambil datanya, server tetap memeriksa sesi dan peran di setiap permintaan */
+  if (DOSEN) { await tarikDosen(); if (DS.siap || !S.sesi) return; } else if (S.akun) { await sinkron(); if (S.sink) S.sink.email = S.calon?.email; return; }
   try { masukkanSesi(await api("sesi")); gambarHalus(); if (DOSEN) tarikDosen(); else if (S.akun) { await sinkron(); if (S.sink) S.sink.email = S.calon.email; } } catch (e) { if (!keluarBila(e) && S.akun) jadwal(5000); }
 }
 mulai();

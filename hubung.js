@@ -75,12 +75,19 @@ async function tarikDosen() {
 function terimaDosen(r) {
   const lama = JSON.stringify([Object.values(S.kerja).map(w => [w.id, w.sh, w.kirim, w.ang, w.observer]), DS.atur, DS.catatan, DS.rubrik, DS.siap]); let ada = 0; const baru = {};
   r.tim.forEach(t => { const d = DS.tim[t.st.id] || { dasar: {} }; if (t.dari === 1) d.dasar = {}; if (t.baris.length) ada = 1; t.baris.forEach(([, b]) => pakai(d.dasar, b)); d.urut = t.urut; d.kini = t.kini; d.st = t.st; baru[t.st.id] = d; });
-  DS.tim = baru; S.kerja = Object.fromEntries(Object.entries(baru).map(([i, d]) => [i, susun(d.dasar, d.st)])); DS.atur = r.atur; if (!catatT) DS.catatan = r.catatan; DS.rubrik = r.rubrik; DS.siap = true;
+  DS.tim = baru; S.kerja = Object.fromEntries(Object.entries(baru).map(([i, d]) => [i, susun(d.dasar, d.st)])); if (!jalanP || !DS.atur) DS.atur = r.atur; if (!catatT) DS.catatan = r.catatan; DS.rubrik = r.rubrik; DS.siap = true;
   if (ada || lama !== JSON.stringify([Object.values(S.kerja).map(w => [w.id, w.sh, w.kirim, w.ang, w.observer]), DS.atur, DS.catatan, DS.rubrik, DS.siap])) gambarHalus();
 }
 let catatT = 0; const simpanCatatan = id => { clearTimeout(catatT); setStatus("Menyimpan…"); catatT = setTimeout(async () => { try { await api("dsCatat", { id, isi: DS.catatan[id] }); setStatus("Tersimpan"); } catch (e) { if (!keluarBila(e)) { setStatus("Catatan belum terkirim"); toast(e.message); } } catatT = 0; }, 1200); };
-/* satu perintah dosen: kirim, lalu muat ulang keadaan */
-async function perintah(aksi, data, pesan) { setStatus("Menyimpan…"); try { const r = await api(aksi, data); if (r && r.bagi) { DS.atur = r; gambar(); if (pesan) toast(pesan); pesan = ""; } while (sibukD) await tidur(100); await tarikDosen(); if (pesan) toast(pesan); return r; } catch (e) { if (!keluarBila(e)) { toast(e.message); setStatus(e.message); } } gambar(); }
+/* Satu perintah dosen. Pengaturan langsung tampak berubah, lalu dipastikan oleh jawaban server; bila gagal, keadaan sebenarnya dimuat kembali. */
+const TEBAK = { dsBagi: (a, d) => d.daftar.forEach(([g, k]) => { a.bagi[g] = k; }), dsJumlah: (a, d) => { a.jumlah = +d.n; }, dsDaftar: (a, d) => { a.daftar = !!d.on; }, dsBahas: (a, d) => { a.buka[d.kelas] = !!d.on; } };
+let jalanP = 0;
+async function perintah(aksi, data, pesan) {
+  setStatus("Menyimpan…"); jalanP++; if (TEBAK[aksi] && DS.atur) { DS.atur = structuredClone(DS.atur); TEBAK[aksi](DS.atur, data); const f = document.activeElement?.id; gambar(); if (f) document.getElementById(f)?.focus({ preventScroll: true }); } let r, salah;
+  try { r = await api(aksi, data); } catch (e) { salah = e; } jalanP--;
+  if (salah) { if (keluarBila(salah)) return; toast(salah.message); } else { if (r?.bagi && !jalanP) { DS.atur = r; gambarHalus(); } if (pesan) toast(pesan); }
+  while (sibukD) await tidur(100); await tarikDosen(); if (salah) { setStatus(salah.message); gambar(); return; } if (!TEBAK[aksi]) gambar(); return r;
+}
 
 /* ---------- login ---------- */
 function masukkanSesi(r) {
