@@ -19,7 +19,7 @@ const SEBUT = p => p === "d" ? "Dosen" : p === "o" ? "Observer" : p === "" ? "Be
 const giliran = w => !!w && !w.kirim && w.sh < 3 && P() === String(w.sh);
 const bolehKaji = w => !!w && !w.kirim && perawat();
 const inisial = n => esc(String(n || "?").split(" ").filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase());
-const keTujuan = () => pergi(P() === "d" ? "dosen" : P() === "o" ? "amati" : W()?.sh > 2 ? "refleksi" : "shift");
+const tujuan = () => P() === "d" ? "dosen" : P() === "o" ? "amati" : W()?.sh > 2 ? "refleksi" : "shift", keTujuan = () => pergi(tujuan());
 /* ---------- menu ---------- */
 const TEMA = { shift: "shift", emr: "emr", dosen: "dosen", periksa: "dosen", banding: "dosen", bahas: "layar" };
 const NAV = { latihan: "orientasi", periksa: "dosen-tim", bahas: "dosen", banding: "banding" };
@@ -393,6 +393,8 @@ async function bukaKelas() { const m = U().m; U().tunggu = "kode"; gambar(); try
 async function mulai() {
   let x; try { x = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { x = null; } if (x && x.ui) S = { ...kosong(), ...x, ui: { ...kosong().ui, ...x.ui, tunggu: "", serah: 0 } };
   DOSEN = S.akun?.p === "d"; const z = S.sink; if (z?.isi) { pasangKasus(z.isi); pasangJawab(z.st.kasus, z.jawab); } if (!z || !S.kerja[S.aktif]) { S.kerja = {}; S.aktif = ""; S.sink = null; }
+  /* tautan utama membuka halaman login; yang masih masuk langsung ke ruang kerjanya */
+  if (location.hash.length < 2) history.replaceState(history.state, "", "#" + (S.sesi && S.akun ? tujuan() : "masuk"));
   JN = history.state?.n || 0; gambar(); if (!S.sesi) return;
   /* akun sudah dikenal: langsung ambil datanya, server tetap memeriksa sesi dan peran di setiap permintaan */
   if (DOSEN) { await tarikDosen(); if (DS.siap || !S.sesi) return; } else if (S.akun) { await sinkron(); if (S.sink) S.sink.email = S.calon?.email; return; }
