@@ -94,8 +94,8 @@ function masukkanSesi(r) {
   if (r.sesi) S.sesi = r.sesi; S.calon = { email: r.email, nama: r.nama || "" }; const p = r.profil; if (S.sink && (!p || p.p === "d" || S.sink.email !== r.email)) { S.sink = null; S.kerja = {}; S.aktif = ""; }
   S.akun = p ? { ...p, nama: p.nama || r.nama } : null; DOSEN = S.akun?.p === "d"; gagalS = 0; tersambung = false; lokal();
 }
-async function masukGoogle(token) { U().tunggu = "masuk"; gambar(); try { masukkanSesi(await api("login", { idToken: token })); U().tunggu = ""; if (DOSEN) { tarikDosen(); pergi("dosen"); } else if (S.akun) { await mulaiMahasiswa(); } else gambar(1); } catch (e) { U().tunggu = ""; gambar(); toast(e.message); } }
-async function mulaiMahasiswa() { await sinkron(); if (S.sink) { S.sink.email = S.calon.email; lokal(); } keTujuan(); }
+async function masukGoogle(token) { U().tunggu = "masuk"; gambar(); try { masukkanSesi(await api("login", { idToken: token })); U().tunggu = ""; if (DOSEN) { tarikDosen(); keBeranda(); } else if (S.akun) { await mulaiMahasiswa(); } else gambar(1); } catch (e) { U().tunggu = ""; gambar(); toast(e.message); } }
+async function mulaiMahasiswa() { await sinkron(); if (S.sink) { S.sink.email = S.calon.email; lokal(); } keBeranda(); }
 function keluarBila(e) {
   if (e.kode === "sesi") { S.sesi = ""; S.akun = null; DOSEN = false; lokal(); setStatus(""); pergi("masuk"); toast("Sesi berakhir. Masuk kembali, isian Anda tetap tersimpan."); return true; }
   if (e.kode === "peran") { S.akun = null; S.sink = null; S.kerja = {}; S.aktif = ""; S.kel = null; U().m = null; lokal(); setStatus(""); pergi("masuk"); toast(e.message); return true; } return false;

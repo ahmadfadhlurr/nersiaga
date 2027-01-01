@@ -19,7 +19,9 @@ const SEBUT = p => p === "d" ? "Dosen" : p === "o" ? "Observer" : p === "" ? "Be
 const giliran = w => !!w && !w.kirim && w.sh < 3 && P() === String(w.sh);
 const bolehKaji = w => !!w && !w.kirim && perawat();
 const inisial = n => esc(String(n || "?").split(" ").filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase());
-const tujuan = () => P() === "d" ? "dosen" : P() === "o" ? "amati" : W()?.sh > 2 ? "refleksi" : "shift", keTujuan = () => pergi(tujuan());
+const keTujuan = () => pergi(P() === "d" ? "dosen" : P() === "o" ? "amati" : W()?.sh > 2 ? "refleksi" : "shift");
+/* setelah login semua orang mulai dari beranda; alamat diganti, bukan ditambah, supaya tombol Kembali tidak menuju halaman login */
+const keBeranda = () => { history.replaceState(history.state, "", "#beranda"); gambar(1); };
 /* ---------- menu ---------- */
 const TEMA = { shift: "shift", emr: "emr", dosen: "dosen", periksa: "dosen", banding: "dosen", bahas: "layar" };
 const NAV = { latihan: "orientasi", periksa: "dosen-tim", bahas: "dosen", banding: "banding" };
@@ -46,7 +48,7 @@ function beranda() {
   <a class="timbul psn" href="#${ke}">${potret(k.id)}<span><b>${namaP(k)}</b><br><span class="small mute">${k.dx}. ${tempat(k)}</span></span><span class="bundar">${ig("panah")}</span></a></div></div>
   <section class="stack"><div class="row"><h2>Empat ruang perawatan</h2><span class="sp"></span><a href="#kasus" data-a="saring" data-r="semua"><b>Lihat 16 pasien</b></a></div><div class="ruangB">${Object.entries(FORMAT).sort((x, y) => Object.keys(NAMA_RUANG).indexOf(x[0]) - Object.keys(NAMA_RUANG).indexOf(y[0])).map(([r, f]) => `<button class="timbul" data-a="ruang" data-r="${r}">${fotoRuang(r)}<h3>${ikonRuang(r)}${NAMA_RUANG[r]}</h3><span class="bundar">${ig("panah")}</span><span class="small mute k">${(a => a.length > 1 ? a.length + " pasien siap dirawat" : a[0].nama + " siap dirawat")(KASUS.filter(x => x.ruang === r && AKTIF.includes(x.id)))}</span></button>`).join("")}</div></section>
   <div class="bwh"><a class="timbul refB" href="#refleksi">${foto(HALAMAN.refleksi)}<span class="stack" style="gap:6px"><h2>Refleksi setelah 24 jam</h2><span>Apa titik balik kondisi pasien, dan informasi apa yang hilang saat operan? Jawaban kelompok menjadi bahan diskusi di kelas.</span></span></a>
-  <nav class="timbul pintas" aria-label="Pintasan">${[["orientasi", "denah", "Orientasi"], ["emr", "emr", "EMR"], [ke, "tim", "Kelompok"], ["refleksi", "refleksi", "Refleksi"]].map(([x, i, n]) => `<a href="#${x}"><span class="bundar">${ig(i)}</span>${n}</a>`).join("")}</nav></div></div>`;
+  <nav class="timbul pintas" aria-label="Pintasan">${(DOSEN ? [["dosen-bagi", "pasien", "Bagi pasien"], ["dosen-tim", "tim", "Kelompok"], ["dosen-isi", "emr", "Isi kasus"], ["dosen-atur", "atur", "Atur"]] : [["orientasi", "denah", "Orientasi"], ["emr", "emr", "EMR"], [ke, "tim", "Kelompok"], ["refleksi", "refleksi", "Refleksi"]]).map(([x, i, n]) => `<a href="#${x}"><span class="bundar">${ig(i)}</span>${n}</a>`).join("")}</nav></div></div>`;
 }
 
 /* ---------- masuk: kelas, kelompok, peran ---------- */
@@ -392,9 +394,10 @@ addEventListener("hashchange", () => { if (!Number.isInteger(history.state?.n)) 
 async function bukaKelas() { const m = U().m; U().tunggu = "kode"; gambar(); try { S.kel = await api("kelas", { kelas: m.kelas, kode: m.kode }); m.p = ""; } catch (e) { if (keluarBila(e)) return; toast(e.message); } U().tunggu = ""; lokal(); gambar(); }
 async function mulai() {
   let x; try { x = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { x = null; } if (x && x.ui) S = { ...kosong(), ...x, ui: { ...kosong().ui, ...x.ui, tunggu: "", serah: 0 } };
+  try { S.sesi = sessionStorage.getItem(KUNCI) || ""; } catch (e) { S.sesi = ""; } if (!S.sesi) S.akun = null;
   DOSEN = S.akun?.p === "d"; const z = S.sink; if (z?.isi) { pasangKasus(z.isi); pasangJawab(z.st.kasus, z.jawab); } if (!z || !S.kerja[S.aktif]) { S.kerja = {}; S.aktif = ""; S.sink = null; }
-  /* tautan utama membuka halaman login; yang masih masuk langsung ke ruang kerjanya */
-  if (location.hash.length < 2) history.replaceState(history.state, "", "#" + (S.sesi && S.akun ? tujuan() : "masuk"));
+  /* belum masuk: selalu halaman login, apa pun tautannya. Sudah masuk di tab ini: beranda, atau halaman yang sedang dimuat ulang */
+  if (!S.sesi || !S.akun) history.replaceState(history.state, "", "#masuk"); else if (location.hash.length < 2 || location.hash === "#masuk") history.replaceState(history.state, "", "#beranda");
   JN = history.state?.n || 0; gambar(); if (!S.sesi) return;
   /* akun sudah dikenal: langsung ambil datanya, server tetap memeriksa sesi dan peran di setiap permintaan */
   if (DOSEN) { await tarikDosen(); if (DS.siap || !S.sesi) return; } else if (S.akun) { await sinkron(); if (S.sink) S.sink.email = S.calon?.email; return; }
