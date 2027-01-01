@@ -4,4 +4,4 @@ Simulasi interaktif asuhan keperawatan dan giliran antar-ruang untuk mahasiswa k
 
 Halaman ini hanya berisi tampilan web. Isi kasus, kunci jawaban, kode kelas, dan data mahasiswa berada di server Google Apps Script dan tidak disimpan di repositori ini.
 
-Semua pasien rekaan.
+

@@ -121,7 +121,7 @@ function blok(w, key) {
   return null;
 }
 function cocokTtv(w, s) { const x = sf(w, s).v, y = w.sht[s].ttv; let ukur = 0, salah = 0, skor = 0; x.forEach((v, i) => { const r = y.find(a => a.i === i); if (!r) return; ukur++; TTV.forEach(([a, b]) => { if (v[b] !== null && angka(r[a]) !== v[b]) salah++; }); if (angka(r.sk) === skorV(v)) skor++; }); return { ukur, salah, skor, dari: x.length }; }
-const PERTANYAAN = w => [["r1", "Menerapkan (C3). Prosedur mana yang paling sulit dilakukan dengan urutan yang benar, dan mengapa?"], ["r2", `Menganalisis (C4). Apa titik balik kondisi ${K(w).nama} selama 24 jam, dan data apa yang menandainya?`], ["r3", "Mengevaluasi (C5). Nilai operan antarshift tim Anda. Informasi apa yang hilang, dan apa akibatnya?"], ["r4", "Apa yang ingin ditanyakan kepada dosen di kelas?"]];
+const PERTANYAAN = w => [["r1", "Prosedur mana yang paling sulit dilakukan dengan urutan yang benar, dan mengapa?"], ["r2", `Apa titik balik kondisi ${K(w).nama} selama 24 jam, dan data apa yang menandainya?`], ["r3", "Nilai operan antarshift tim Anda. Informasi apa yang hilang, dan apa akibatnya?"], ["r4", "Apa yang ingin ditanyakan kepada dosen di kelas?"]];
 /* angka ringkas untuk pemantauan */
 function ringkas(w) {
   const [a, b] = majuSemua(w), tm = [0, 1, 2].filter(s => w.sht[s].tgS), t = tm.reduce((x, s) => { const l = tugas(w, s); return [x[0] + l.filter((q, i) => w.sht[s].tg[i] === q[1]).length, x[1] + l.length]; }, [0, 0]), ev = [0, 1, 2].filter(s => w.sht[s].evS), e = ev.reduce((x, s) => x + (sf(w, s).ev[4][w.sht[s].ev]?.[1] || 0), 0), v = [0, 1, 2].map(s => cocokTtv(w, s));
