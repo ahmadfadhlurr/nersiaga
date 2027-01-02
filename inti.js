@@ -23,7 +23,7 @@ const laci = () => DOSEN ? KUNCI + "-dosen" : KUNCI;
 const lokal = () => { try { const { sesi, akun, calon, kel, ...isi } = S; sessionStorage.setItem(KUNCI, sesi ? JSON.stringify({ sesi, akun, calon, kel }) : ""); localStorage.setItem(laci(), JSON.stringify(DOSEN ? { ...isi, kerja: {}, sink: null } : isi)); } catch (e) { setStatus("Peramban tidak mengizinkan penyimpanan. Jangan tutup halaman sebelum tersimpan."); } };
 const jamNyata = t => t ? new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–";
 const idBaru = () => Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 6).padEnd(4, "0");
-function catat(w, x) { const a = w.log.at(-1); if (a && a.x === x) { if (Date.now() - a.t > 60000) a.t = Date.now(); return; } w.log.push({ id: idBaru(), t: Date.now(), sh: Math.min(2, w.sh), x }); }
+function catat(w, x) { x = x.slice(0, 300); const a = w.log.at(-1); if (a && a.x === x) { if (Date.now() - a.t > 60000) a.t = Date.now(); return; } w.log.push({ id: idBaru(), t: Date.now(), sh: Math.min(2, w.sh), x }); }
 function simpan(w) { if (w) w.ubah = Date.now(); lokal(); setStatus("Menyimpan…"); segeraKirim(); }
 function setStatus(t) { if (t !== undefined) statusTeks = t; $$(".statusS").forEach(e => e.textContent = statusTeks); }
 
