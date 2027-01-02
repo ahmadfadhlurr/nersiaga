@@ -54,9 +54,9 @@ function terima(r, dikirim) {
   const k = pindah ? {} : kotor(), tolak = new Set(r.tolak || []), isiBaru = !!r.isi; Object.keys(k).forEach(j => { if (j in dikirim && (tolak.has(j) || sama(k[j], dikirim[j]))) delete k[j]; });
   if (r.dari === 1) z.dasar = {}; r.baris.forEach(([, b]) => pakai(z.dasar, b)); z.urut = r.urut; z.v = r.v;
   if (r.isi) { z.isi = r.isi; z.jawab = {}; z.rubrik = r.rubrik; z.catatan = r.catatan || {}; pasangKasus(r.isi); } if (r.jawab) { Object.assign(z.jawab, r.jawab); pasangJawab(r.st.kasus, z.jawab); }
-  const shLama = z.st?.sh; z.buka = r.st.buka; z.st = r.st; const w = susun(pakai({ ...z.dasar }, k), r.st); S.kerja[w.id] = w; S.aktif = w.id;
+  const shLama = z.st?.sh; if (z.st && !pindah && r.st.buka && !z.buka) toast("Dosen membuka pembahasan. Jawaban kasus sekarang hanya dapat dibaca, refleksi masih dapat diisi."); z.buka = r.st.buka; z.st = r.st; const w = susun(pakai({ ...z.dasar }, k), r.st); S.kerja[w.id] = w; S.aktif = w.id;
   if (shLama !== undefined && shLama !== w.sh && !pindah) { Object.assign(U(), { l: 0, vt: 0, ms: Math.min(2, w.sh), yakin: 0, prn: undefined }); if (!U().serah && w.sh > shLama) toast(w.sh > 2 ? "Tiga shift selesai. Lanjutkan dengan refleksi." : `Shift ${SH[shLama].n.toLowerCase()} sudah diserahkan. ${P() === String(w.sh) ? "Sekarang giliran Anda." : `Sekarang shift ${SH[w.sh].n.toLowerCase()}.`}`); }
-  if (tolak.size && !tolakT) { tolakT = setTimeout(() => { tolakT = 0; }, 20000); toast("Sebagian isian tidak tersimpan karena shift itu sudah diserahkan, bukan giliran Anda, atau teksnya terlalu panjang."); }
+  if (tolak.size && !tolakT) { tolakT = setTimeout(() => { tolakT = 0; }, 20000); toast("Sebagian isian tidak tersimpan karena shift itu sudah diserahkan, pembahasan sudah dibuka, bukan giliran Anda, atau teksnya terlalu panjang."); }
   lokal(); const inti = x => x && JSON.stringify({ ...x, ubah: 0, log: 0 }); if (pindah || isiBaru || r.jawab || inti(dulu) !== inti(w)) gambarHalus();
 }
 let tolakT = 0;
