@@ -248,3 +248,8 @@ body[data-tema=kertas]{background:var(--kertas) url(img/latar-kertas.webp) 0 0/5
 @media(max-width:900px){.ganti{top:82px}.sapa .akun{display:none}}
 @media(max-width:359px){.sampingB.sampingB{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:375px){.mon{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* pasien yang dapat dibuka dosen */
+.ruangP li.bkP{display:block;padding:0}.bkP a{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 10px 11px 4px;border-radius:18px;color:inherit;text-decoration:none}.bkP a:hover{background:rgba(31,78,95,.08)}.bkP a:hover b{text-decoration:underline}.bkE{font-weight:700;font-size:14px;color:var(--petrol);white-space:nowrap;border:1.5px solid currentColor;border-radius:999px;padding:7px 14px}
+.psP{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.psP label{font-weight:700}.psP select{width:min(100%,360px)}.frm summary{text-decoration:underline}.emI.baca :disabled,.emI.baca [readonly]{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}.layarD{max-width:420px}
+.frm{border-top:1px solid #DCE6EA;padding-top:6px}.frm[open]{display:grid;gap:14px}.jw small{font-weight:500;opacity:.8}
+@media(max-width:760px){.bkP a{grid-template-columns:52px minmax(0,1fr);padding-right:4px}.bkE{grid-column:2;justify-self:start;padding:5px 12px}}

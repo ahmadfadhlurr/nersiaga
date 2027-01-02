@@ -14,7 +14,8 @@ const kosong = () => ({ kerja: {}, aktif: "", akun: null, calon: null, sesi: "",
 let S = kosong(), DOSEN = false, statusTeks = "";
 const hariR = id => { const a = ADMIN[id]; return a.hr ? `Hari rawat ke-${a.hr}${a.icu ? `, hari ICU ke-${a.icu}` : ""}` : kasusId(id).hari; };
 const konS = (id, s) => ADMIN[id].kon.filter(k => k[2] <= Math.min(2, s));
-const W = () => S.kerja[S.aktif] || null, U = () => S.ui;
+/* LIHAT: lembar yang sedang dibaca dosen di halaman pasien */
+let LIHAT = null; const W = () => DOSEN ? LIHAT : S.kerja[S.aktif] || null, U = () => S.ui;
 /* kerja semua kelompok milik dosen tidak disalin ke peramban, hanya dimuat dari server */
 /* Seperti PELITA, tanda masuk hanya berlaku di tab ini: membuka tautan di tab baru selalu dimulai dari halaman login. Isian yang belum terkirim tetap tersimpan di perangkat. */
 /* Identitas dan daftar kelompok disimpan per tab, dan dosen memakai laci sendiri, supaya akun dosen dan mahasiswa yang dibuka berdampingan di satu peramban tidak tercampur. */

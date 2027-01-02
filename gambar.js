@@ -24,7 +24,7 @@ const gbrLangkah = ["1-operan", "2-kaji", "3-tindakan", "4-kejadian", "5-operkan
 
 /* ikon tindakan berwarna: tombol besar, judul EMR, dan judul prosedur */
 const ikonT = (n, c = "ikT") => foto(`img/tindakan-${n}.webp`, "", c);
-const IKON_EMR = { ring: "ranjang", obs: "tensi", lab: "tabung", obat: "pil", cair: "infus", kaj: "papan", dx: "buku", renc: "jam", impl: "balutan", cppt: "tim", sbar: "telepon" };
+const IKON_EMR = { dok: "balutan", op: "telepon", tg: "jam", pr: "balutan", ev: "tensi", ring: "ranjang", obs: "tensi", lab: "tabung", obat: "pil", cair: "infus", kaj: "papan", dx: "buku", renc: "jam", impl: "balutan", cppt: "tim", sbar: "telepon" };
 const IKON_PR = [[/napas|sesak|dada|intubasi|lendir/i, "oksigen"], [/kateterisasi|pemantauan p|ekg/i, "tensi"], [/infus|transfusi|vena|balans|vasopresor/i, "infus"], [/luka|tusukan/i, "balutan"], [/obat|opioid|insulin/i, "pil"], [/wawancara|percakapan|pendampingan/i, "tim"], [/transfer|mobilisasi|memiringkan|jenazah/i, "ranjang"], [/cepat/i, "jam"]];
 const ikonPr = t => ikonT((IKON_PR.find(([p]) => p.test(t)) || [0, "papan"])[1]);
 
