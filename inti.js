@@ -43,12 +43,22 @@ const urut = (l, kunci, f) => acak(l.length, kunci).map(i => f(l[i], i)).join(""
 /* ---------- data kasus per shift ---------- */
 const K = w => kasusId(w.kasus), FM = w => FORMAT[K(w).ruang], sf = (w, s) => ISI[w.kasus].sf[s];
 const tugas = (w, s) => s === 0 ? K(w).rencana : sf(w, s).tg;
-const obatSh = (w, s) => ISI[w.kasus].obat.map((o, i) => ({ i, n: o[0], d: o[1], jam: o[2].filter(j => SH[s].jam.includes(j)), semua: o[2], k: o[3], a: o[4], b: o[5] })).filter(o => o.a <= s && o.b >= s);
+const RUTE = { IV: "Intravena (IV)", PO: "Per oral (PO)", SC: "Subkutan (SC)", IM: "Intramuskular (IM)" };
+const obatSh = (w, s) => ISI[w.kasus].obat.map((o, i) => ({ i, n: o[0], d: [o[1], o[6]].filter(x => x && x !== "–").join(String(o[1]).includes(",") ? ", " : " "), ds: o[1], r: RUTE[o[6]] || o[6] || "–", wp: o[7] || "", fg: o[8] || o[3] || "–", jam: o[2].filter(j => SH[s].jam.includes(j)), semua: o[2], k: o[3], a: o[4], b: o[5] })).filter(o => o.a <= s && o.b >= s);
 const kalimat = k => ["S", "B", "A", "R"].flatMap(h => k.operan[h].map(t => ({ h, t: t.replace(/^\*/, ""), kunci: t[0] === "*" })));
 const SBAR = { S: "Situasi", B: "Latar belakang", A: "Penilaian", R: "Rekomendasi" };
 const topik = (w, k) => FM(w).topik.find(t => t[0] === k);
 const jumlah = a => a.reduce((x, y) => x + y[1], 0);
 const pasangan = (w, s) => [w.ang[s * 2], w.ang[s * 2 + 1]].filter(ada).join(" dan ") || "Belum diisi";
+
+/* ---------- hasil penunjang dan obat ---------- */
+const GRUP_LAB = [
+  ["Urine", /^urine|^berat jenis urine|^kultur urine/i], ["Cairan perut dan feses", /cairan perut|feses|difficile/i], ["Mikrobiologi dan serologi", /kultur|gram|ns1|antidengue|hbsag/i],
+  ["Analisis gas darah dan laktat", /^ph\b|^paco|^pao|^hco|^bikarbonat|basa|rasio pa|^laktat(?! dehid)/i], ["Pembekuan dan golongan darah", /^inr|^aptt|^fibrinogen|golongan darah|uji silang|coombs/i],
+  ["Darah lengkap", /^hemoglobin|^hematokrit|^leukosit|^trombosit|^neutrofil|^limfosit/i], ["Jantung", /^troponin|^ck-mb|^nt-pro/i], ["Peradangan dan infeksi", /^crp|^prokalsitonin/i],
+  ["Kimia darah", /^gula|^hba1c|^natrium|^kalium|^kalsium|^klorida|^magnesium|^fosfat|^ureum|^kreatin|^osmolalitas|^selisih anion|^albumin|^bilirubin|^ast\b|^alt\b|^alkali|^amonia|^laktat dehid|^kolesterol|^trigliserida|^keton|^tsh|^ca 15|^alfa-feto|^alkohol/i], ["Catatan", /^pemeriksaan/i]
+];
+const grupLab = n => GRUP_LAB.find(g => g[1].test(n))?.[0] || "Lainnya";
 
 /* ---------- isian formulir ---------- */
 const instr = (w, f) => { const b = BUTIR[f.i], v = b.map((_, j) => w.f[f.id + "." + j]), n = v.filter(ada).length, tot = v.reduce((a, x, j) => a + (ada(x) ? b[j][1][+x]?.[0] || 0 : 0), 0), t = n === b.length ? TAFSIR[f.i].find(x => tot >= x[0]) : null; return { n, m: b.length, tot, t }; };
